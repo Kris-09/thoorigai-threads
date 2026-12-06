@@ -7,6 +7,8 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
+  const [selected, setSelected] = useState(null)
+
   useEffect(() => {
     fetch('http://localhost:8081/products')
     .then(response => {
@@ -24,6 +26,13 @@ function App() {
     })
   }, [])
 
+  const [categories, setCategories] = useState([])
+  useEffect(() => {
+    fetch('http://localhost:8081/categories')
+    .then(response => response.json())
+    .then(data => setCategories(data))
+  }, [])
+
   const [featured, setFeatured] = useState([])
   useEffect(() => {
     fetch('http://localhost:8081/products/featured')
@@ -39,9 +48,16 @@ function App() {
     return <p>{error}</p>
   }
 
+  const visibleProducts = products.filter(product => selected === null || product.categoryId === selected)
+
   return (
     <div>
       <h1>Thoorigai Threads</h1>
+      {categories.map(category => (
+        <button key={category.id} onClick={() => setSelected(category.id)}>
+          {category.name}
+        </button>
+      ))}
       <h2>Featured</h2>
       {featured.map(product => (
         <ProductCard
@@ -55,7 +71,7 @@ function App() {
       ))}
 
       <h2>All Products</h2>
-      {products.map(product => (
+      {visibleProducts.map(product => (
         <ProductCard
           key={product.id}
           name={product.name}
