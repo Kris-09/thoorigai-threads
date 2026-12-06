@@ -4,19 +4,40 @@ import ProductCard from './ProductCard'
 function App() {
   const [products, setProducts] = useState([])
 
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
   useEffect(() => {
     fetch('http://localhost:8081/products')
-    .then(response => response.json())
+    .then(response => {
+      if (!response.ok) {
+        throw new Error()
+      }
+      return response.json()
+    })
     .then(data => setProducts(data))
+    .catch(() => {
+      setError("Servers down. Please try again later.")
+    })
+    .finally(() => {
+      setLoading(false)
+    })
   }, [])
 
   const [featured, setFeatured] = useState([])
-
   useEffect(() => {
     fetch('http://localhost:8081/products/featured')
     .then(response => response.json())
     .then(data => setFeatured(data))
   }, [])
+
+  if (loading) {
+    return <p>Loading...</p>
+  }
+
+  if (error) {
+    return <p>{error}</p>
+  }
 
   return (
     <div>
