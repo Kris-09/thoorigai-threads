@@ -53,6 +53,9 @@ function App() {
   return (
     <div>
       <h1>Thoorigai Threads</h1>
+      <button onClick={() => setSelected(null)}>
+        All
+      </button>
       {categories.map(category => (
         <button key={category.id} onClick={() => setSelected(category.id)}>
           {category.name}
