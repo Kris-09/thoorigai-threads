@@ -1,9 +1,11 @@
-function ProductCard({ name, categoryName, price }) {
+function ProductCard({ name, categoryName, description, size, price }) {
     return (
         <div>
             <h2>{name}</h2>
             <p>{categoryName}</p>
-            <p>${ price }</p>
+            <p>{description}</p>
+            <p>Size: {size}</p>
+            <p>${price}</p>
         </div>
     )
 }

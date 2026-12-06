@@ -19,6 +19,8 @@ function App() {
           name={product.name}
           categoryName={product.categoryName}
           price={product.price}
+          description={product.description}
+          size={product.size}
         />
       ))}
     </div>
